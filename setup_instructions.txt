@@ -1,0 +1,23 @@
+Install portaudio
+brew install portaudio
+Link portaudio
+brew link portaudio
+Copy the path where portaudio was installed (use it in the next step)
+brew --prefix portaudio
+Create .pydistutils.cfg in your home directory
+sudo nano $HOME/.pydistutils.cfg
+then paste the following
+
+[build_ext]
+include_dirs=<PATH FROM STEP 3>/include/
+library_dirs=<PATH FROM STEP 3>/lib/
+
+brew install soundfile
+
+pip install -r requirements. txt
+
+app.py - run $python app.py to execute the web front end
+audio_capture.py - run to capture audio
+resample-audio.py - run to resample audio to 2 seconds
+create-spectrogram.py - run to create spectrograms from the resampled audio files
+monitor.py - run to monitor new spectrograms in a folder
