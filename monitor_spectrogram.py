@@ -11,7 +11,7 @@ import keras
 
 model = keras.models.load_model("model/my_model_v1.keras")
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
-alarm_categories = ['crying_baby']
+alarm_categories = ['clapping']
 
 from PIL import Image
 
@@ -30,7 +30,7 @@ def check_sound(spectrogram_file):
       print(spectrogram_file)
       i = 0
       #this while loop is for retrying to handle
-      #the PIL unidentified error that pops up once in a while 
+      #the PIL unidentified error that pops up once in a while
       while(i<8):
           try:
               img = Image.open(spectrogram_file)

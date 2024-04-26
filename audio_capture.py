@@ -8,7 +8,7 @@ from datetime import datetime
 
 
 #adjust this value to set the threshold to start recording
-Threshold = 95
+Threshold = 50
 
 SHORT_NORMALIZE = (1.0/32768.0)
 chunk = 1024
@@ -54,11 +54,16 @@ class Recorder:
 
         while current <= end:
 
-            data = self.stream.read(chunk)
-            if self.rms(data) >= Threshold: end = time.time() + TIMEOUT_LENGTH
+            try:
+                data = self.stream.read(chunk)
+                if self.rms(data) >= Threshold: end = time.time() + TIMEOUT_LENGTH
 
-            current = time.time()
-            rec.append(data)
+                current = time.time()
+                rec.append(data)
+            except:
+                print("over flow error")
+                break
+
         self.write(b''.join(rec))
 
     def write(self, recording):
@@ -84,13 +89,25 @@ class Recorder:
     def listen(self):
         print('Listening beginning')
         while True:
-            input = self.stream.read(chunk)
-            rms_val = self.rms(input)
-            # print("audio level:" + str(rms_val))
-            if rms_val > Threshold:
-                print("audio level:" + str(rms_val))
-                self.record()
+            try:
+                input = self.stream.read(chunk)
+                rms_val = self.rms(input)
+                # print("audio level:" + str(rms_val))
+                if rms_val > Threshold:
+                    print("audio level:" + str(rms_val))
+                    self.record()
+            except KeyboardInterrupt:
+                system.exit()
+            except:
+                print('over flow error...starting over...')
+                break
 
-a = Recorder()
 
-a.listen()
+        start_listening()
+
+def start_listening():
+    a = Recorder()
+    a.listen()
+
+if __name__ == "__main__":
+    start_listening()

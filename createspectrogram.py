@@ -10,7 +10,7 @@ import time
 
 test_resampled_audio = r'/Users/admin/develop/audio_capture/re-sampled-audio/rs-1.wav'
 spectrogram_folder = r'/Users/admin/develop/audio_capture/spectrograms/'
-matplotlib.use('agg')
+matplotlib.use('agg') #this is important to enable calling from Flask thread
 
 def create_spectrogram(audio_file):
 
