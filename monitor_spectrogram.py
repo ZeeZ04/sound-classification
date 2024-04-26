@@ -17,6 +17,7 @@ def alarm_check(sound_category):
     alarm_list = list(set(my_categories).intersection(alarm_categories))
     for x in alarm_list:
         print("generating alarm for " + x)
+        #TODO replace the above with sms or email
 
 def check_sound(spectrogram_file):
       spectrogram = image.load_img(spectrogram_file,  target_size=(224, 224, 3))
@@ -33,9 +34,10 @@ class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
         if not event.is_directory:
             print(f"New file added: {event.src_path}")
-            check_sound(event.src_path)
+                check_sound(event.src_path)
 
 def monitor_folder(path):
+    print("monitoring folder " + path + " for spectrograms...")
     event_handler = MyHandler()
     observer = Observer()
     observer.schedule(event_handler, path, recursive=False)
