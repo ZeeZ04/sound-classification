@@ -4,6 +4,8 @@ import struct
 import wave
 import time
 import os
+from datetime import datetime
+
 
 #adjust this value to set the threshold to start recording
 Threshold = 95
@@ -62,8 +64,12 @@ class Recorder:
     def write(self, recording):
         n_files = len(os.listdir(f_name_directory))
 
-        filename = os.path.join(f_name_directory, '{}.wav'.format(n_files))
-        
+        base_filename = 'sound.wav'
+        timestamp = datetime.now().strftime('%Y%m%d%H%M')
+        new_filename = f"{base_filename.split('.')[0]}_{timestamp}.{base_filename.split('.')[-1]}"
+
+        filename = os.path.join(f_name_directory, new_filename )
+
         wf = wave.open(filename, 'wb')
         wf.setnchannels(CHANNELS)
         wf.setsampwidth(self.p.get_sample_size(FORMAT))

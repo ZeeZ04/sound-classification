@@ -43,6 +43,8 @@ def check_sound(spectrogram_file):
       spectrogram = image.img_to_array(spectrogram)
       spectrogram = spectrogram.reshape(-1, 224, 224, 3)
       predictions = model.predict(spectrogram)
+      for i, label in enumerate(my_categories):
+          print(f'{label}: {predictions[0][i]}')
       max_index = np.array(predictions[0]).argmax()
       print(my_categories[max_index])
       sound_category = my_categories[max_index]
