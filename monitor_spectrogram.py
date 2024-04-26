@@ -29,6 +29,8 @@ def alarm_check(sound_category):
 def check_sound(spectrogram_file):
       print(spectrogram_file)
       i = 0
+      #this while loop is for retrying to handle
+      #the PIL unidentified error that pops up once in a while 
       while(i<8):
           try:
               img = Image.open(spectrogram_file)
