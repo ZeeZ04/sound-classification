@@ -37,16 +37,17 @@ def predict():
     form_values = [ str(x) for x in request.form.values()]
     # final_features = [np.array(int_features)]
     spectrogram = get_spectrogram_for_prediction(form_values[0])
-
     predictions = model.predict(spectrogram)
     output = ''
-    for i, label in enumerate(my_categories):
-        output += f'{label}: {predictions[0][i]}\n'
-        print(f'{label}: {predictions[0][i]}')
+    max_index = np.array(predictions[0]).argmax()
+    print(my_categories[max_index])
+    # for i, label in enumerate(my_categories):
+    #     output += f'{label}: {predictions[0][i]}\n'
+    #     print(f'{label}: {predictions[0][i]}')
 
-    # output = features[0]
+    output = my_categories[max_index]
 
-    return render_template('index.html', prediction_text='Sound predictions\n {}'.format(output))
+    return render_template('index.html', prediction_text='Sound prediction - {}'.format(output))
 
 
 @app.route('/predict_api',methods=['POST'])
@@ -55,10 +56,13 @@ def predict_api():
     For direct API calls trought request
     '''
     data = request.get_json(force=True)
-    # prediction = model.predict([np.array(list(data.values()))])
-    #
-    # output = prediction[0]
-    output = "baby crying"
+    sound = data["sound"]
+    spectrogram = get_spectrogram_for_prediction(sound)
+    predictions = model.predict(spectrogram)
+    max_index = np.array(predictions[0]).argmax()
+    print(my_categories[max_index])
+    print(data)
+    output = my_categories[max_index]
     return jsonify(output)
 
 if __name__ == "__main__":
