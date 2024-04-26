@@ -13,8 +13,8 @@ model = keras.models.load_model("model/my_model_v1.keras")
 filename = "sample1"
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 
-def get_spectrogram_for_prediction(filename):
-  spectrogram_file = 'spectrograms/'+  filename + ".png"
+def get_spectrogram_for_prediction(spectrogram_file):
+  # spectrogram_file = 'spectrograms/'+  filename + ".png"
   print(spectrogram_file)
   spectrogram = image.load_img(spectrogram_file,  target_size=(224, 224, 3))
   spectrogram = image.img_to_array(spectrogram)
@@ -41,10 +41,6 @@ def predict():
     output = ''
     max_index = np.array(predictions[0]).argmax()
     print(my_categories[max_index])
-    # for i, label in enumerate(my_categories):
-    #     output += f'{label}: {predictions[0][i]}\n'
-    #     print(f'{label}: {predictions[0][i]}')
-
     output = my_categories[max_index]
 
     return render_template('index.html', prediction_text='Sound prediction - {}'.format(output))

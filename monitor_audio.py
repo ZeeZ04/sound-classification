@@ -2,16 +2,18 @@ import time
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 from resampleaudio import resample_audio
+from createspectrogram import create_spectrogram
 
 def resample(audio_file):
     print ("resampling audio")
     resampled_audio = resample_audio(audio_file)
-    print("creating spectrogam")
+    spectrogam_file = create_spectrogram(resampled_audio)
+    print('created spectrogram file ' + spectrogam_file)
 
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
         if not event.is_directory:
-            print(f"New file added: {event.src_path}")
+            print(f"New audio file detected: {event.src_path}")
             resample(event.src_path)
 
 def monitor_folder(path):

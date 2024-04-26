@@ -5,7 +5,8 @@ import wave
 import time
 import os
 
-Threshold = 80
+#adjust this value to set the threshold to start recording
+Threshold = 95
 
 SHORT_NORMALIZE = (1.0/32768.0)
 chunk = 1024
@@ -62,7 +63,7 @@ class Recorder:
         n_files = len(os.listdir(f_name_directory))
 
         filename = os.path.join(f_name_directory, '{}.wav'.format(n_files))
-
+        
         wf = wave.open(filename, 'wb')
         wf.setnchannels(CHANNELS)
         wf.setsampwidth(self.p.get_sample_size(FORMAT))
@@ -79,7 +80,9 @@ class Recorder:
         while True:
             input = self.stream.read(chunk)
             rms_val = self.rms(input)
+            # print("audio level:" + str(rms_val))
             if rms_val > Threshold:
+                print("audio level:" + str(rms_val))
                 self.record()
 
 a = Recorder()

@@ -13,13 +13,32 @@ model = keras.models.load_model("model/my_model_v1.keras")
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 alarm_categories = ['crying_baby']
 
+from PIL import Image
+
 def alarm_check(sound_category):
-    alarm_list = list(set(my_categories).intersection(alarm_categories))
-    for x in alarm_list:
-        print("generating alarm for " + x)
+    pred_sound = []
+    pred_sound.append(sound_category)
+    alarm_list = list(set(pred_sound).intersection(alarm_categories))
+    if len(alarm_list) > 0:
+        print("generating alarm for " + alarm_list[0])
         #TODO replace the above with sms or email
+    else:
+        print("detected sound but not an alarm category")
+
 
 def check_sound(spectrogram_file):
+      print(spectrogram_file)
+      i = 0
+      while(i<8):
+          try:
+              img = Image.open(spectrogram_file)
+              img.close()
+              break
+          except:
+              print("failed to open file")
+              time.sleep(2)
+              i+=1
+
       spectrogram = image.load_img(spectrogram_file,  target_size=(224, 224, 3))
       spectrogram = image.img_to_array(spectrogram)
       spectrogram = spectrogram.reshape(-1, 224, 224, 3)
@@ -33,8 +52,8 @@ def check_sound(spectrogram_file):
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):
         if not event.is_directory:
-            print(f"New file added: {event.src_path}")
-                check_sound(event.src_path)
+            print(f"New spectrogram file detected: {event.src_path}")
+            check_sound(event.src_path)
 
 def monitor_folder(path):
     print("monitoring folder " + path + " for spectrograms...")
@@ -50,5 +69,5 @@ def monitor_folder(path):
     observer.join()
 
 if __name__ == "__main__":
-    folder_path = './monitored_folder'  # Path to the folder to monitor
+    folder_path = './spectrograms'  # Path to the folder to monitor
     monitor_folder(folder_path)
