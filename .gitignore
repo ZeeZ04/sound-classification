@@ -3,8 +3,9 @@
 *.png
 *.pkl
 *.h5
-*.ipynb 
+*.npz
 
+ESC-50-master/
 model/
 spectrograms/
 sounds/
