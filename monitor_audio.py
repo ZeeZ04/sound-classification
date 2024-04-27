@@ -2,13 +2,13 @@ import time
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 from resampleaudio import resample_audio
-from createspectrogram import create_spectrogram
 
 def resample(audio_file):
     print ("resampling audio")
     resampled_audio = resample_audio(audio_file)
-    spectrogam_file = create_spectrogram(resampled_audio)
-    print('created spectrogram file ' + spectrogam_file)
+    os.system("python3.12 createspectrogram.py " + resampled_audio )
+    # spectrogam_file = create_spectrogram(resampled_audio)
+    # print('created spectrogram file ' + spectrogam_file)
 
 class MyHandler(FileSystemEventHandler):
     def on_created(self, event):

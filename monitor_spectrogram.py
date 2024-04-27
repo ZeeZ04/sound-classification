@@ -9,6 +9,7 @@ from keras.preprocessing import image
 from tensorflow.keras.models import Sequential, model_from_json
 import keras
 
+print ('loading model')
 model = keras.models.load_model("model/my_model_v1.keras")
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 alarm_categories = ['clapping']

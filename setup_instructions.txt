@@ -16,8 +16,7 @@ brew install soundfile
 
 pip install -r requirements. txt
 
-app.py - run $python app.py to execute the web front end
-audio_capture.py - run to capture audio
-resample-audio.py - run to resample audio to 2 seconds
-create-spectrogram.py - run to create spectrograms from the resampled audio files
-monitor.py - run to monitor new spectrograms in a folder
+run to run all in one 
+python3.12 audio_capture_detect_alarm.py 20 
+
+
