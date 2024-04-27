@@ -27,6 +27,7 @@ from keras.preprocessing import image
 import matplotlib.image as mpimg
 from tensorflow.keras.models import Sequential, model_from_json
 import pickle
+from datetime import datetime
 
 # from google.colab import drive
 # drive.mount('/content/drive')
@@ -40,6 +41,12 @@ model_directory = base_folder + "model/"
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 
 my_labels = {0: 'clapping', 1: 'crying_baby', 2: 'glass_breaking'}
+
+def get_model_file_name ():
+    base_filename = 'model.keras'
+    timestamp = datetime.now().strftime('%Y%m%d%H%M')
+    new_filename = f"{base_filename.split('.')[0]}_{timestamp}.{base_filename.split('.')[-1]}"
+    return new_filename 
 
 def create_spectrogram(audio_file, image_file):
     fig = plt.figure()
@@ -258,42 +265,44 @@ predictions = my_model.predict(spectrogram)
 for i, label in enumerate(my_categories):
     print(f'{label}: {predictions[0][i]}')
 
-my_model.save( model_directory + "my_model_v1.keras")
+model_name = model_directory + get_model_file_name()
+my_model.save(model_name)
+print("Saved model " + model_name)
 
 # serialize model to JSON
-model_json = my_model.to_json()
-model_filename = model_directory + "model_v1.json"
-model_weights_filename = model_directory + "model_v1.weights.h5"
+# model_json = my_model.to_json()
+# model_filename = model_directory + "model_v1.json"
+# model_weights_filename = model_directory + "model_v1.weights.h5"
 
 
-with open(model_filename, "w") as json_file:
-    json_file.write(model_json)
-# serialize weights to HDF5
-my_model.save_weights(model_weights_filename)
-print("Saved model to disk")
+# with open(model_filename, "w") as json_file:
+#     json_file.write(model_json)
+# # serialize weights to HDF5
+# my_model.save_weights(model_weights_filename)
+# print("Saved model to disk")
 
-# load json and create model
-json_file = open(model_filename, 'r')
-loaded_model_json = json_file.read()
-json_file.close()
-loaded_model = model_from_json(loaded_model_json)
-# load weights into new model
-loaded_model.load_weights(model_weights_filename)
-print("Loaded model from disk")
+# # load json and create model
+# json_file = open(model_filename, 'r')
+# loaded_model_json = json_file.read()
+# json_file.close()
+# loaded_model = model_from_json(loaded_model_json)
+# # load weights into new model
+# loaded_model.load_weights(model_weights_filename)
+# print("Loaded model from disk")
 
-spectrogram = get_spectrogram_for_prediction_from_wav_file("sample1.wav")
-predictions = loaded_model.predict(spectrogram)
+# spectrogram = get_spectrogram_for_prediction_from_wav_file("sample1.wav")
+# predictions = loaded_model.predict(spectrogram)
 
-for i, label in enumerate(my_categories):
-    print(f'{label}: {predictions[0][i]}')
+# for i, label in enumerate(my_categories):
+#     print(f'{label}: {predictions[0][i]}')
 
-filename = model_directory + 'model.pkl'
-pickle.dump(my_model, open(filename, 'wb'))
+# filename = model_directory + 'model.pkl'
+# pickle.dump(my_model, open(filename, 'wb'))
 
-loaded_pickle_model = pickle.load(open(filename, 'rb'))
+# loaded_pickle_model = pickle.load(open(filename, 'rb'))
 
-spectrogram = get_spectrogram_for_prediction_from_wav_file("sample1.wav")
-predictions = loaded_pickle_model.predict(spectrogram)
+# spectrogram = get_spectrogram_for_prediction_from_wav_file("sample1.wav")
+# predictions = loaded_pickle_model.predict(spectrogram)
 
-for i, label in enumerate(my_categories):
-    print(f'{label}: {predictions[0][i]}')
+# for i, label in enumerate(my_categories):
+#     print(f'{label}: {predictions[0][i]}')

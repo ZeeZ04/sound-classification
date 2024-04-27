@@ -9,7 +9,7 @@ from PIL import Image
 import sys
 
 print ('loading model')
-model = keras.models.load_model("model/my_model_v1.keras")
+model = keras.models.load_model("model/model_202404270852.keras")
 my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 alarm_categories = ['clapping']
 

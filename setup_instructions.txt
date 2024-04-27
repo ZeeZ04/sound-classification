@@ -16,7 +16,7 @@ brew install soundfile
 
 pip install -r requirements. txt
 
-run to run all in one 
+run to run all in one. parameter at the end is the sound threshold to start recording
 python3.12 audio_capture_detect_alarm.py 20 
 
 
