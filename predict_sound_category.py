@@ -8,10 +8,43 @@ import keras
 from PIL import Image
 import sys
 
-print ('loading model')
-model = keras.models.load_model("model/model_202404270852.keras")
-my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
-alarm_categories = ['clapping']
+
+
+model_filename = "models/my_model_v3.keras"
+model =  None
+labels_file = "mylabels.txt"
+alarm_categories_file = "alarm_categories.txt"
+
+# my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
+my_labels = None
+alarm_categories = []
+
+def test_it():
+    print('testing')
+    print(my_labels)
+def load_labels_and_alarms():
+    global my_labels, alarm_categories
+    with open(labels_file, "rb") as myFile:
+        my_labels = pickle.load(myFile)
+        test_it()
+    with open(alarm_categories_file, 'r') as f:
+        alarm_categories = [line.rstrip('\n') for line in f]
+    # print(my_labels)
+    # print(alarm_categories)
+
+
+
+def load_model():
+    global model
+    print('loading model ' + model_filename + '...')
+    model = keras.models.load_model(model_filename)
+    print('done')
+
+def initialize():
+    load_model()
+    load_labels_and_alarms()
+    print('alarm categories loaded ') 
+    print(alarm_categories)
 
 def alarm_check(sound_category):
     pred_sound = []
@@ -25,6 +58,7 @@ def alarm_check(sound_category):
 
 
 def check_sound(spectrogram_file):
+      global model
       print(spectrogram_file)
       i = 0
       #this while loop is for retrying to handle
@@ -43,11 +77,11 @@ def check_sound(spectrogram_file):
       spectrogram = image.img_to_array(spectrogram)
       spectrogram = spectrogram.reshape(-1, 224, 224, 3)
       predictions = model.predict(spectrogram)
-      for i, label in enumerate(my_categories):
+      for i, label in my_labels.items():
           print(f'{label}: {predictions[0][i]}')
-      max_index = np.array(predictions[0]).argmax()
-      print(my_categories[max_index])
-      sound_category = my_categories[max_index]
+
+      max_index = np.array(predictions[0]).argmax()      
+      sound_category = my_labels.get(max_index)
       print("detected " + sound_category)
       alarm_check(sound_category)
 
@@ -55,5 +89,7 @@ def check_sound(spectrogram_file):
 
 if __name__ == "__main__":
     print(sys.argv)
+    
     if(len(sys.argv) > 1 ):
+        initialize()
         check_sound(sys.argv[1])
