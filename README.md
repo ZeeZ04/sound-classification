@@ -39,3 +39,9 @@ python3.12 train_model.py model_v4
 #to create requirements.txt
 pip install pipreqs
 pipreqs /path/to/project
+
+#github integration
+$ ssh-keygen -o -a 100 -t ed25519 -f ~/.ssh/mykey
+$ ssh-agent -s
+$ ssh-add ~\.ssh\mykey
+~/.ssh/mykey.pub copy to github.com 
