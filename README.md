@@ -1,3 +1,5 @@
+#install latest python from https://www.python.org/downloads/ 
+
 #Install portaudio
 brew install portaudio
 #Link portaudio
@@ -14,7 +16,7 @@ library_dirs=<PATH FROM STEP 3>/lib/
 
 brew install soundfile
 
-pip install -r requirements. txt
+pip3.12 install -r requirements. txt
 
 #run to run all in one. parameter at the end is the sound threshold to start recording
 
@@ -32,3 +34,8 @@ python3.12 prepare_data.py
 
 #to train model run 
 python3.12 train_model.py model_v4
+
+
+#to create requirements.txt
+pip install pipreqs
+pipreqs /path/to/project

@@ -18,6 +18,7 @@ alarm_categories_file = "alarm_categories.txt"
 # my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
 my_labels = None
 alarm_categories = []
+initialized = 0 
 
 def test_it():
     print('testing')
@@ -26,7 +27,7 @@ def load_labels_and_alarms():
     global my_labels, alarm_categories
     with open(labels_file, "rb") as myFile:
         my_labels = pickle.load(myFile)
-        test_it()
+        # test_it()
     with open(alarm_categories_file, 'r') as f:
         alarm_categories = [line.rstrip('\n') for line in f]
     # print(my_labels)
@@ -35,30 +36,40 @@ def load_labels_and_alarms():
 
 
 def load_model():
-    global model
+    global model 
     print('loading model ' + model_filename + '...')
     model = keras.models.load_model(model_filename)
     print('done')
 
 def initialize():
+    global initialized 
     load_model()
     load_labels_and_alarms()
     print('alarm categories loaded ') 
     print(alarm_categories)
+    initialized = 1 
 
 def alarm_check(sound_category):
     pred_sound = []
     pred_sound.append(sound_category)
     alarm_list = list(set(pred_sound).intersection(alarm_categories))
+    alarm_text = ""
     if len(alarm_list) > 0:
-        print("generating alarm for " + alarm_list[0])
+        alarm_text = "generating alarm for " + alarm_list[0]
+        print(alarm_text)
         #TODO replace the above with sms or email
     else:
-        print("detected sound but not an alarm category")
+        alarm_text = "not an alarm category"
+        print(alarm_text)
+
+    return alarm_text 
 
 
 def check_sound(spectrogram_file):
       global model
+
+      if initialized == 0 :
+          initialize()
       print(spectrogram_file)
       i = 0
       #this while loop is for retrying to handle
@@ -77,13 +88,14 @@ def check_sound(spectrogram_file):
       spectrogram = image.img_to_array(spectrogram)
       spectrogram = spectrogram.reshape(-1, 224, 224, 3)
       predictions = model.predict(spectrogram)
-      for i, label in my_labels.items():
-          print(f'{label}: {predictions[0][i]}')
+    #   for i, label in my_labels.items():
+    #       print(f'{label}: {predictions[0][i]}')
 
       max_index = np.array(predictions[0]).argmax()      
       sound_category = my_labels.get(max_index)
       print("detected " + sound_category)
-      alarm_check(sound_category)
+      alarm_text = alarm_check(sound_category)
+      return sound_category + "-" + alarm_text
 
 
 

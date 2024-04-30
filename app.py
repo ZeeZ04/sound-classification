@@ -5,13 +5,11 @@ from tensorflow.keras import layers, models
 from keras.preprocessing import image
 from tensorflow.keras.models import Sequential, model_from_json
 import keras
-
+from predict_sound_category import check_sound 
 
 app = Flask(__name__)
 # model = pickle.load(open('model/finalized_model.sav', 'rb'))
-model = keras.models.load_model("model/my_model_v1.keras")
-filename = "sample1"
-my_categories = ['clapping', 'crying_baby', 'glass_breaking' ]
+spectrogram_folder = r'/Users/admin/develop/audio_capture/spectrograms/'
 
 def get_spectrogram_for_prediction(spectrogram_file):
   # spectrogram_file = 'spectrograms/'+  filename + ".png"
@@ -27,8 +25,6 @@ def home():
 
 @app.route('/predict',methods=['POST'])
 
-
-
 def predict():
     '''
     For rendering results on HTML GUI
@@ -36,12 +32,8 @@ def predict():
 
     form_values = [ str(x) for x in request.form.values()]
     # final_features = [np.array(int_features)]
-    spectrogram = get_spectrogram_for_prediction(form_values[0])
-    predictions = model.predict(spectrogram)
-    output = ''
-    max_index = np.array(predictions[0]).argmax()
-    print(my_categories[max_index])
-    output = my_categories[max_index]
+    spectrogram = form_values[0]
+    output = check_sound(spectrogram)
 
     return render_template('index.html', prediction_text='Sound prediction - {}'.format(output))
 
@@ -52,13 +44,8 @@ def predict_api():
     For direct API calls trought request
     '''
     data = request.get_json(force=True)
-    sound = data["sound"]
-    spectrogram = get_spectrogram_for_prediction(sound)
-    predictions = model.predict(spectrogram)
-    max_index = np.array(predictions[0]).argmax()
-    print(my_categories[max_index])
-    print(data)
-    output = my_categories[max_index]
+    spectrogram = data["sound"]
+    output = check_sound(spectrogram)
     return jsonify(output)
 
 if __name__ == "__main__":
