@@ -28,7 +28,7 @@ python3.12 -m jupyter notebook
 #to prep data for model training run. ensure you have unzipped ESC-50-master.zip
 #download ESC-50-master.zip from here https://github.com/karolpiczak/ESC-50 
 
-python3.12 prepare_audio_spectrograms.py 
+python3.12 prepare_data.py 
 
 #to train model run 
 python3.12 train_model.py model_v4
