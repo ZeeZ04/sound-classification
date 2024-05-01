@@ -4,6 +4,9 @@
 *.pkl
 *.h5
 *.npz
+*.vs
+
+.vs/
 
 ESC-50-master/
 esc-new_data/
