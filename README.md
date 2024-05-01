@@ -45,3 +45,7 @@ $ ssh-keygen -o -a 100 -t ed25519 -f ~/.ssh/mykey
 $ ssh-agent -s
 $ ssh-add ~\.ssh\mykey
 ~/.ssh/mykey.pub copy to github.com 
+
+#references
+https://github.com/karolpiczak/ESC-50
+https://github.com/sweat0198/audio_classification_CNN_ESC-50/blob/master/esc-50-keras.ipynb

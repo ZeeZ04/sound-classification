@@ -6,6 +6,7 @@
 *.npz
 
 ESC-50-master/
+esc-new_data/
 model/
 models/
 spectrograms/
