@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    # Optional: mount model from host instead of baking into image
+    # volumes:
+    #   - ./models:/app/models:ro

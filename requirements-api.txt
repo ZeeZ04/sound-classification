@@ -1,0 +1,10 @@
+# API-only dependencies (no PyAudio / audio capture hardware)
+Flask==3.0.3
+keras==3.3.2
+librosa==0.10.1
+numpy==1.26.4
+Pillow==10.3.0
+protobuf
+scikit_learn==1.4.2
+soundfile==0.12.1
+tensorflow==2.16.1

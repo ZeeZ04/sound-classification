@@ -1,0 +1,24 @@
+.git
+.env
+.claude
+__pycache__
+*.pyc
+venv/
+ESC-50-master/
+datasets/
+sounds/
+spectrograms/
+re-sampled-audio/
+monitored_folder/
+figures/
+logs/
+.ipynb_checkpoints/
+
+# Exclude all models except the one we need
+models/
+!models/model_v10_efficientnet_best.keras
+
+# Large/unnecessary files
+*.wav
+*.bak
+*.tar.gz

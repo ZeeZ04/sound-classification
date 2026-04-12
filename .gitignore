@@ -5,16 +5,22 @@
 *.h5
 *.npz
 *.vs
+*.bak
 
 .vs/
+.claude/
 
 ESC-50-master/
 esc-new_data/
+datasets/
 model/
 models/
 spectrograms/
 sounds/
 re-sampled-audio/
+monitored_folder/
+figures/
+logs/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
